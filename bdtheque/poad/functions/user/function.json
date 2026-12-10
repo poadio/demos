@@ -1,0 +1,1 @@
+{ "verify_jwt": true, "description": "Utilisateur courant et ses rôles (portage de GET /api/user)", "methods": ["GET"] }

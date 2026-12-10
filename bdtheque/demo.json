@@ -1,0 +1,9 @@
+{
+  "id": "bdtheque",
+  "config": { "valkey": { "autostart": true } },
+  "next": [
+    "Next: poad start (migrations, then the seed: 40 publishers, 3,000 authors, 2,000 series, ~20,000 albums).",
+    "Test users and covers: copy .env.example to .env.local, fill it, then bash scripts/prepare-local.sh.",
+    "Rules: poad test. README.md tells the rest."
+  ]
+}

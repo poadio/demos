@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "WebWorker"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@poadio/*": ["./.poad/types/@poadio/*/index.d.ts"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".poad/types/@poadio/functions/index.d.ts"],
+  "exclude": ["node_modules"]
+}

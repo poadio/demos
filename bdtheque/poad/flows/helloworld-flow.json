@@ -1,0 +1,14 @@
+{
+  "name": "helloworld-flow",
+  "title": "Hello world (portage de backend/flows/helloworldFlow.yaml)",
+  "inputs": [{ "name": "name", "type": "text", "required": false, "default": "World", "description": "Nom à saluer" }],
+  "steps": [
+    { "id": "manuel", "name": "manuel", "type": "trigger", "trigger": { "kind": "manual" } },
+    { "id": "client", "name": "client", "type": "trigger", "trigger": { "kind": "client", "allow": "anyone", "limit": 6000 } },
+    { "id": "hello", "name": "hello", "type": "function", "function": "demo", "params": { "message": "{{ input.name }}" }, "retry": { "count": 0, "delaySeconds": 5, "backoff": "fixed" } }
+  ],
+  "edges": [
+    { "from": "manuel", "to": "hello" },
+    { "from": "client", "to": "hello" }
+  ]
+}

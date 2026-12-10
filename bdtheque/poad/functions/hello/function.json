@@ -1,0 +1,1 @@
+{ "verify_jwt": false, "description": "Hello World ouvert (portage de api/v1/hello.js) : ?person=<nom>", "methods": ["GET"] }

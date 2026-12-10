@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "demos": [
+    {
+      "id": "bdtheque",
+      "path": "bdtheque",
+      "title": { "fr": "Bdthèque", "en": "Comic library" },
+      "description": {
+        "fr": "Catalogue de bandes dessinées (éditeurs, auteurs, séries, ~20 000 albums) en lecture publique, collection personnelle sous RLS, couvertures dans un bucket, fonctions, un flow et une requête nommée.",
+        "en": "Comic book catalogue (publishers, authors, series, ~20,000 albums) readable by everyone, a personal collection under RLS, covers in a bucket, functions, a flow and a named query."
+      },
+      "min_engine": "0.92.0",
+      "tags": ["rls", "storage", "functions", "flows", "seed", "realtime"],
+      "license": "MIT"
+    }
+  ]
+}

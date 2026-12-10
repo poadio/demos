@@ -1,0 +1,1 @@
+{ "verify_jwt": true, "description": "Avatar SVG de l'utilisateur courant (portage de GET /api/avatar)", "methods": ["GET"] }

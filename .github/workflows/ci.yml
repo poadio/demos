@@ -1,0 +1,49 @@
+# Chaque démo : structure et secrets, puis clonée par « poad init --from » (index et archive de CE commit), démarrée
+# sur un vrai engine, et ses tests joués (poad test). Aucun secret utilisé.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check.mjs
+
+  demos:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        demo: [bdtheque]
+    env:
+      POAD_DEMOS_INDEX_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/index.json
+      POAD_DEMOS_ARCHIVE_URL: https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: CLI poad
+        run: npm install -g poad
+      - name: poad init --from demos/${{ matrix.demo }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
+          poad init --from demos/${{ matrix.demo }} < /dev/null
+          ls poad poad/migrations
+      - name: poad start
+        run: cd "$RUNNER_TEMP/essai" && poad start < /dev/null
+      - name: poad test
+        run: cd "$RUNNER_TEMP/essai" && poad test
+      - name: Ligne du clonage dans le puits
+        run: cd "$RUNNER_TEMP/essai" && poad logs cli since=30m event=demo_cloned | grep 'demos/'
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: cd "$RUNNER_TEMP/essai" && poad logs since=30m | tail -200 || true

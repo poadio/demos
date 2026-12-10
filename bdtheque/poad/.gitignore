@@ -1,0 +1,4 @@
+# Généré par poad : propre à chaque machine, jamais versionné
+data/
+secrets.toml
+backups/
