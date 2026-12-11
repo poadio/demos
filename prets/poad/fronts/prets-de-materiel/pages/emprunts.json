@@ -1,0 +1,168 @@
+{
+  "auth": "inherit",
+  "id": "emprunts",
+  "nonVisual": [
+    {
+      "id": "store-1",
+      "name": "emprunts",
+      "props": {},
+      "store": {
+        "fields": [
+          {
+            "field": "objet_id",
+            "header": "Objet",
+            "options": {
+              "store": "objets"
+            }
+          },
+          {
+            "field": "retour_prevu",
+            "header": "Retour prévu"
+          }
+        ],
+        "keyColumn": "id",
+        "realtime": true,
+        "source": "table",
+        "table": "emprunts"
+      },
+      "type": "store"
+    },
+    {
+      "id": "store-2",
+      "name": "objets",
+      "props": {},
+      "store": {
+        "fields": [
+          {
+            "field": "id",
+            "roles": [
+              "key"
+            ]
+          },
+          {
+            "field": "nom",
+            "roles": [
+              "label"
+            ]
+          }
+        ],
+        "keyColumn": "id",
+        "realtime": true,
+        "reference": true,
+        "source": "table",
+        "table": "objets"
+      },
+      "type": "store"
+    }
+  ],
+  "path": "/emprunts",
+  "sections": [
+    {
+      "cols": 24,
+      "id": "grille",
+      "items": [
+        {
+          "data": {
+            "fields": [
+              {
+                "field": "objet_id",
+                "header": "Objet",
+                "options": {
+                  "store": "objets"
+                },
+                "type": "text"
+              },
+              {
+                "field": "retour_prevu",
+                "header": "Retour prévu",
+                "type": "date"
+              }
+            ],
+            "fieldsOnly": true,
+            "store": "emprunts"
+          },
+          "h": 8,
+          "id": "table-1",
+          "name": "table1",
+          "props": {
+            "emptyMessage": "Aucune ligne à afficher.",
+            "showCount": true
+          },
+          "type": "table",
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "data": {
+            "fields": [
+              {
+                "field": "id",
+                "hidden": true,
+                "type": "text"
+              },
+              {
+                "field": "objet_id",
+                "header": "Objet",
+                "options": {
+                  "store": "objets"
+                },
+                "type": "text"
+              },
+              {
+                "field": "emprunteur",
+                "hidden": true,
+                "type": "text"
+              },
+              {
+                "field": "retour_prevu",
+                "header": "Retour prévu",
+                "type": "date"
+              }
+            ],
+            "fieldsOnly": true,
+            "store": "emprunts"
+          },
+          "h": 8,
+          "id": "form-1",
+          "name": "form1",
+          "props": {
+            "actions": true,
+            "actionsAlign": "end",
+            "columns": "1"
+          },
+          "type": "form",
+          "w": 12,
+          "x": 0,
+          "y": 8
+        },
+        {
+          "events": {
+            "click": [
+              {
+                "method": "insert",
+                "store": "emprunts"
+              }
+            ]
+          },
+          "h": 1,
+          "id": "button-1",
+          "name": "button1",
+          "props": {
+            "label": "Nouvel emprunt",
+            "severity": "primary",
+            "size": "md",
+            "variant": "solid"
+          },
+          "type": "button",
+          "w": 4,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "rowHeight": 40,
+      "type": "grid"
+    }
+  ],
+  "title": "Emprunts"
+}
