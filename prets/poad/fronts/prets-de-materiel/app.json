@@ -1,0 +1,40 @@
+{
+  "auth": {
+    "default": "required"
+  },
+  "canvas": {
+    "frames": [
+      {
+        "page": "objets",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "page": "emprunts",
+        "x": 1600,
+        "y": 0
+      }
+    ]
+  },
+  "format": "poad.front/1",
+  "home": "objets",
+  "id": "pretsdemat01",
+  "layout": {
+    "type": "console"
+  },
+  "name": "Prêts de matériel",
+  "pages": [
+    {
+      "auth": "inherit",
+      "id": "objets",
+      "path": "/objets",
+      "title": "Objets"
+    },
+    {
+      "auth": "inherit",
+      "id": "emprunts",
+      "path": "/emprunts",
+      "title": "Emprunts"
+    }
+  ]
+}

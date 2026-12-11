@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [bdtheque]
+        demo: [bdtheque, prets]
     env:
       POAD_DEMOS_INDEX_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/index.json
       POAD_DEMOS_ARCHIVE_URL: https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}
