@@ -18,6 +18,7 @@ secret (ni `secrets.toml`, ni `.env`). Les étapes sont écrites dans le puits d
 | Démo | Contenu |
 |---|---|
 | [`bdtheque`](bdtheque) | Catalogue de bandes dessinées (~20 000 albums) en lecture publique, collection de chacun sous RLS, couvertures dans un bucket public, six fonctions, un flow, une requête nommée, des tests pgTAP |
+| [`prets`](prets) | Prêts de matériel entre voisins, l'application de la vidéo « première application » : objets et emprunts, chacun voit tout et ne modifie que ses lignes (RLS), connexion par e-mail, une application (tableau, formulaire, temps réel), deux comptes d'essai |
 
 Pour **insérer un morceau** dans un projet existant (une page d'application, un exemple SQL, un modèle de flow), voir
 plutôt [`poadio/templates`](https://github.com/poadio/templates), proposé directement par la console et le MCP.
@@ -57,6 +58,7 @@ poad start
 | Demo | Content |
 |---|---|
 | [`bdtheque`](bdtheque) | Comic book catalogue (~20,000 albums) readable by everyone, each user's collection under RLS, covers in a public bucket, six functions, a flow, a named query, pgTAP tests |
+| [`prets`](prets) | Lending between neighbours, the app from the “first application” video: objects and loans, everyone sees everything and changes only their own rows (RLS), e-mail sign-in, an application (table, form, realtime), two test accounts |
 
 To **insert a piece** in an existing project (an application page, a SQL example, a flow model), see
 [`poadio/templates`](https://github.com/poadio/templates) instead, offered by the console and the MCP.

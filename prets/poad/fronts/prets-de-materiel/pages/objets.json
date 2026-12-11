@@ -1,0 +1,140 @@
+{
+  "auth": "inherit",
+  "id": "objets",
+  "nonVisual": [
+    {
+      "id": "store-1",
+      "name": "objets",
+      "props": {},
+      "store": {
+        "keyColumn": "id",
+        "realtime": true,
+        "source": "table",
+        "table": "objets"
+      },
+      "type": "store"
+    }
+  ],
+  "path": "/objets",
+  "sections": [
+    {
+      "cols": 24,
+      "id": "grille",
+      "items": [
+        {
+          "data": {
+            "fields": [
+              {
+                "field": "nom",
+                "type": "text"
+              },
+              {
+                "field": "categorie",
+                "type": "text"
+              },
+              {
+                "field": "disponible",
+                "type": "boolean"
+              }
+            ],
+            "fieldsOnly": true,
+            "store": "objets"
+          },
+          "h": 8,
+          "id": "table-1",
+          "name": "table1",
+          "props": {
+            "emptyMessage": "Aucune ligne à afficher.",
+            "showCount": true
+          },
+          "type": "table",
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "data": {
+            "fields": [
+              {
+                "field": "id",
+                "hidden": true,
+                "type": "text"
+              },
+              {
+                "field": "nom",
+                "type": "text"
+              },
+              {
+                "field": "categorie",
+                "options": [
+                  {
+                    "label": "Outillage",
+                    "value": "Outillage"
+                  },
+                  {
+                    "label": "Sport",
+                    "value": "Sport"
+                  },
+                  {
+                    "label": "Cuisine",
+                    "value": "Cuisine"
+                  }
+                ],
+                "type": "text"
+              },
+              {
+                "field": "disponible",
+                "type": "boolean"
+              },
+              {
+                "field": "proprietaire",
+                "hidden": true,
+                "type": "text"
+              }
+            ],
+            "fieldsOnly": true,
+            "store": "objets"
+          },
+          "h": 8,
+          "id": "form-1",
+          "name": "form1",
+          "props": {
+            "actions": true,
+            "actionsAlign": "end",
+            "columns": "1"
+          },
+          "type": "form",
+          "w": 12,
+          "x": 0,
+          "y": 8
+        },
+        {
+          "events": {
+            "click": [
+              {
+                "method": "insert",
+                "store": "objets"
+              }
+            ]
+          },
+          "h": 1,
+          "id": "button-1",
+          "name": "button1",
+          "props": {
+            "label": "Nouvel objet",
+            "severity": "primary",
+            "size": "md",
+            "variant": "solid"
+          },
+          "type": "button",
+          "w": 4,
+          "x": 12,
+          "y": 8
+        }
+      ],
+      "rowHeight": 40,
+      "type": "grid"
+    }
+  ],
+  "title": "Objets"
+}
