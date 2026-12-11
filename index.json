@@ -12,6 +12,18 @@
       "min_engine": "0.92.0",
       "tags": ["rls", "storage", "functions", "flows", "seed", "realtime"],
       "license": "MIT"
+    },
+    {
+      "id": "prets",
+      "path": "prets",
+      "title": { "fr": "Prêts de matériel", "en": "Lending library" },
+      "description": {
+        "fr": "L'application de la vidéo « première application » : objets et emprunts entre voisins, chacun voit tout mais ne modifie que ses lignes (RLS), connexion par e-mail, une application avec tableau, formulaire et temps réel.",
+        "en": "The app from the “first application” video: objects and loans between neighbours, everyone sees everything but changes only their own rows (RLS), e-mail sign-in, an application with a table, a form and realtime."
+      },
+      "min_engine": "0.93.28",
+      "tags": ["rls", "auth", "fronts", "realtime", "seed"],
+      "license": "MIT"
     }
   ]
 }

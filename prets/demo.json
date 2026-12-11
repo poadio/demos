@@ -1,0 +1,9 @@
+{
+  "id": "prets",
+  "config": {},
+  "next": [
+    "Next: poad start (migrations, then the seed: 2 test accounts, 8 objects, 2 loans).",
+    "Open the application from the console (Applications) and sign in as alice@prets.test or bruno@prets.test, password prets-demo.",
+    "Rules: poad test. README.md tells the rest."
+  ]
+}
