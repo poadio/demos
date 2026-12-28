@@ -1,0 +1,9 @@
+{
+  "id": "horaires-train",
+  "config": {},
+  "next": [
+    "Next: bun start (the backend, then the four applications: Angular 4300, Next.js 3300, Nuxt 3400, no framework 5300).",
+    "Live times arrive within a minute. To follow a train, sign in as alice@trains.test, password trains-demo.",
+    "One application only: bun run start:angular (or next, nuxt, vanilla). README.md tells the rest."
+  ]
+}

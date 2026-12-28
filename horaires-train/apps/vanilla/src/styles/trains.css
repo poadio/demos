@@ -1,0 +1,54 @@
+/* Écrans de la démo « Horaires de train », les mêmes règles dans les quatre applications */
+.barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+/* Le champ est l'élément lui-même, ou son enfant dans les composants web */
+.barre .gare,
+.barre .gare > .poad-field {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+.barre .gare .poad-combo {
+  width: 100%;
+}
+.carte {
+  overflow: hidden;
+  border: 1px solid var(--poad-border);
+  border-radius: 10px;
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--poad-fg-muted);
+}
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legende i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.trajet {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.source {
+  margin: 0;
+  font-size: 12px;
+  color: var(--poad-fg-muted);
+}
+.cliquable tbody tr {
+  cursor: pointer;
+}

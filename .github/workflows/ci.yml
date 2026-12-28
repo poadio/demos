@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [bdtheque, prets]
+        demo: [bdtheque, prets, horaires-train]
     env:
       POAD_DEMOS_INDEX_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/index.json
       POAD_DEMOS_ARCHIVE_URL: https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}
@@ -47,3 +47,29 @@ jobs:
       - name: Journaux en cas d'échec
         if: failure()
         run: cd "$RUNNER_TEMP/essai" && poad logs since=30m | tail -200 || true
+
+  # Les applications d'une démo : types, tests et construction, avec les paquets publiés
+  apps:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [angular, next, nuxt, vanilla]
+    defaults:
+      run:
+        working-directory: horaires-train/apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g bun@1.4.4
+      - run: bun install --frozen-lockfile
+        working-directory: horaires-train
+      - name: Le même fichier de stores dans les quatre applications
+        run: for f in ../next/src ../nuxt/app ../angular/src/app; do cmp ../vanilla/src/core/stores.ts $f/core/stores.ts || exit 1; done
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build

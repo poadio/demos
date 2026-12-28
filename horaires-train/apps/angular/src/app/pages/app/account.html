@@ -1,0 +1,233 @@
+@if (auth.user(); as user) {
+  <section class="page page-wide">
+    <div class="row">
+      <h1>{{ user.user_metadata['name'] || user.email || 'Compte anonyme' }}</h1>
+      @if (user.is_anonymous) {
+        <poad-tag value="anonyme" severity="warning" size="sm" />
+      }
+      @if (user.email_confirmed_at) {
+        <poad-tag value="adresse confirmée" severity="success" size="sm" />
+      }
+    </div>
+
+    <poad-tabs [(value)]="tab" variant="line" scrollable>
+      <!-- Profil ---------------------------------------------------------->
+      <poad-tab value="profile" label="Profil" icon="user">
+        <poad-card>
+          <dl class="props">
+            <dt>Identifiant</dt>
+            <dd class="mono">{{ user.id }}</dd>
+            <dt>Adresse</dt>
+            <dd>{{ user.email || '—' }}</dd>
+            @if (user.new_email) {
+              <dt>Nouvelle adresse</dt>
+              <dd>{{ user.new_email }} (en attente)</dd>
+            }
+            <dt>Fournisseurs</dt>
+            <dd>{{ (user.app_metadata.providers ?? []).join(', ') || '—' }}</dd>
+            <dt>Créé le</dt>
+            <dd>{{ user.created_at | date: 'medium' }}</dd>
+            <dt>Dernière connexion</dt>
+            <dd>{{ user.last_sign_in_at | date: 'medium' }}</dd>
+          </dl>
+        </poad-card>
+        <poad-card header="Métadonnées">
+          <form class="form" (ngSubmit)="saveProfile()">
+            <poad-field label="Nom" hint="Enregistré dans user_metadata.name">
+              <input poadInput name="name" [(ngModel)]="name" />
+            </poad-field>
+            <poad-field plain label="Langue des e-mails" hint="Enregistrée dans user_metadata.locale">
+              <poad-select name="locale" [(ngModel)]="locale" [options]="locales" optionLabel="label" optionValue="value" />
+            </poad-field>
+            <div class="row">
+              <button poadButton type="submit" [loading]="busy() === 'profile'">Enregistrer</button>
+              <button poadButton type="button" variant="text" [loading]="busy() === 'reload'" (click)="reloadUser()">
+                <poad-icon name="refresh" [size]="16" /> Relire
+              </button>
+            </div>
+          </form>
+        </poad-card>
+      </poad-tab>
+
+      <!-- Sécurité -------------------------------------------------------->
+      <poad-tab value="security" label="Sécurité" icon="lock">
+        @if (user.is_anonymous) {
+          <poad-message severity="info" variant="soft">
+            Compte anonyme : ajoutez une adresse pour le garder. Confirmez-la, puis choisissez un mot de passe.
+          </poad-message>
+        }
+        <poad-card [header]="user.is_anonymous ? 'Ajouter une adresse' : 'Changer d’adresse'">
+          @if (emailSentTo(); as to) {
+            <form class="form" (ngSubmit)="confirmEmail()">
+              <p class="muted">Code envoyé à {{ to }} (le lien de l’e-mail marche aussi).</p>
+              <poad-field label="Code" required>
+                <input poadInput mono name="ecode" [(ngModel)]="emailCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+              </poad-field>
+              <div class="row">
+                <button poadButton type="submit" [loading]="busy() === 'email'" [disabled]="emailCode().length !== 6">Confirmer</button>
+                <button poadButton type="button" variant="text" (click)="emailSentTo.set(null)">Annuler</button>
+              </div>
+            </form>
+          } @else {
+            <form class="form" (ngSubmit)="changeEmail()">
+              <poad-field label="Nouvelle adresse" required>
+                <input poadInput type="email" name="nemail" [(ngModel)]="newEmail" autocomplete="email" />
+              </poad-field>
+              <button poadButton type="submit" [loading]="busy() === 'email'" [disabled]="!newEmail()">Envoyer la confirmation</button>
+            </form>
+          }
+        </poad-card>
+        <poad-card header="Mot de passe">
+          <form class="form" (ngSubmit)="changePassword()">
+            <poad-field plain label="Nouveau mot de passe" required>
+              <poad-password name="npass" [(ngModel)]="newPassword" toggleMask feedback autocomplete="new-password" />
+            </poad-field>
+            <poad-field label="Code de réauthentification" optionalText="si exigé" hint="Exigé quand secure_password_change est actif">
+              <input poadInput mono name="nonce" [(ngModel)]="nonce" inputmode="numeric" maxlength="6" />
+            </poad-field>
+            <div class="row">
+              <button poadButton type="submit" [loading]="busy() === 'password'" [disabled]="!newPassword()">Changer</button>
+              <button poadButton type="button" variant="text" [loading]="busy() === 'reauth'" (click)="reauthenticate()" [disabled]="!user.email">
+                Recevoir un code
+              </button>
+            </div>
+          </form>
+        </poad-card>
+      </poad-tab>
+
+      <!-- MFA ------------------------------------------------------------->
+      <poad-tab value="mfa" label="MFA" icon="shield" [count]="factors().length || null">
+        <poad-card header="Application d’authentification (TOTP)">
+          <div class="form">
+            <div class="row">
+              <span class="muted">Niveau de la session</span>
+              <poad-tag [value]="auth.claims()?.aal ?? '—'" [severity]="auth.claims()?.aal === 'aal2' ? 'success' : 'neutral'" size="sm" />
+            </div>
+            @if (factors().length) {
+              <ul class="list">
+                @for (f of factors(); track f.id) {
+                  <li>
+                    <poad-icon name="smartphone" [size]="18" />
+                    <span class="grow">{{ f.friendly_name || 'TOTP' }} <span class="muted mono">{{ f.id.slice(0, 8) }}</span></span>
+                    <poad-tag [value]="f.status === 'verified' ? 'actif' : 'non vérifié'" [severity]="f.status === 'verified' ? 'success' : 'warning'" size="sm" />
+                    <button poadButton variant="text" severity="danger" size="sm" [loading]="busy() === 'factor-' + f.id" (click)="unenroll(f.id)">
+                      <poad-icon name="trash-2" [size]="16" /> Retirer
+                    </button>
+                  </li>
+                }
+              </ul>
+              @if (auth.claims()?.aal !== 'aal2') {
+                <poad-message severity="warning" variant="soft" size="sm">Retirer un facteur actif, ou en ajouter un, exige une session aal2.</poad-message>
+              }
+            } @else {
+              <p class="muted">Aucun facteur.</p>
+            }
+          </div>
+        </poad-card>
+
+        <poad-card header="Ajouter un facteur">
+          @if (enrollment(); as e) {
+            <form class="form" (ngSubmit)="confirmEnroll()">
+              <div class="qr">
+                <img [src]="qrUrl()" alt="QR code à scanner avec l’application d’authentification" />
+                <div>
+                  <p class="muted">Scannez le QR code, ou saisissez la clé :</p>
+                  <p class="mono">{{ e.totp.secret }}</p>
+                </div>
+              </div>
+              <poad-field label="Code affiché par l’application" required>
+                <input poadInput mono name="ecode" [(ngModel)]="enrollCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+              </poad-field>
+              <div class="row">
+                <button poadButton type="submit" [loading]="busy() === 'enroll'" [disabled]="enrollCode().length !== 6">Activer</button>
+                <button poadButton type="button" variant="text" (click)="cancelEnroll()">Annuler</button>
+              </div>
+            </form>
+          } @else {
+            <form class="form" (ngSubmit)="enroll()">
+              <poad-field label="Nom du facteur" optionalText="facultatif">
+                <input poadInput name="fname" [(ngModel)]="factorName" placeholder="Téléphone" />
+              </poad-field>
+              <button poadButton type="submit" [loading]="busy() === 'enroll'"><poad-icon name="qr-code" [size]="16" /> Générer le QR code</button>
+            </form>
+          }
+        </poad-card>
+      </poad-tab>
+
+      <!-- Identités ------------------------------------------------------->
+      <poad-tab value="identities" label="Identités" icon="link" [count]="identities().length || null">
+        <poad-card>
+          <ul class="list">
+            @for (i of identities(); track i.identity_id) {
+              <li>
+                <poad-tag [value]="label(i.provider)" severity="info" size="sm" />
+                <span class="grow">{{ i.email || i.identity_data['email'] || i.id }}</span>
+                <span class="muted">{{ i.last_sign_in_at | date: 'short' }}</span>
+                <button
+                  poadButton
+                  variant="text"
+                  severity="danger"
+                  size="sm"
+                  [disabled]="identities().length < 2"
+                  [loading]="busy() === 'unlink-' + i.identity_id"
+                  (click)="unlink(i.identity_id)"
+                >
+                  <poad-icon name="unlink" [size]="16" /> Retirer
+                </button>
+              </li>
+            } @empty {
+              <li class="muted">Aucune identité (compte anonyme).</li>
+            }
+          </ul>
+        </poad-card>
+        @if (linkable().length) {
+          <poad-card header="Lier un fournisseur">
+            <div class="row">
+              @for (p of linkable(); track p) {
+                <button poadButton variant="outline" [loading]="busy() === 'link-' + p" (click)="link(p)">@if (logo(p); as src) {<img class="logo" [src]="src" alt="" />} @else {<poad-icon name="link" [size]="16" />} {{ label(p) }}</button>
+              }
+            </div>
+          </poad-card>
+        }
+      </poad-tab>
+
+      <!-- Session --------------------------------------------------------->
+      <poad-tab value="session" label="Session" icon="key-round">
+        <poad-card header="Déconnexion">
+          <div class="row">
+            <button poadButton variant="outline" severity="danger" [loading]="busy() === 'signout-local'" (click)="signOut('local')">Se déconnecter</button>
+            <button poadButton variant="outline" severity="danger" [loading]="busy() === 'signout-others'" (click)="signOut('others')">Fermer les autres sessions</button>
+            <button poadButton variant="outline" severity="danger" [loading]="busy() === 'signout-global'" (click)="signOut('global')">Fermer toutes les sessions</button>
+          </div>
+        </poad-card>
+        <poad-card header="Sessions ouvertes">
+          <ul class="list">
+            @for (s of openSessions() ?? []; track s.id) {
+              <li>
+                <poad-icon [name]="s.current ? 'check' : 'smartphone'" [size]="18" />
+                <span class="grow">
+                  {{ device(s.user_agent) }}
+                  <span class="muted">· {{ s.ip || '—' }} · {{ s.refreshed_at || s.created_at | date: 'short' }}</span>
+                </span>
+                @if (s.current) {
+                  <poad-tag value="cette session" severity="success" size="sm" />
+                }
+                <poad-tag [value]="s.aal" [severity]="s.aal === 'aal2' ? 'success' : 'neutral'" size="sm" />
+                <button poadButton variant="text" severity="danger" size="sm" [loading]="busy() === 'revoke-' + s.id" (click)="revokeSession(s)">
+                  <poad-icon name="log-out" [size]="16" /> Fermer
+                </button>
+              </li>
+            } @empty {
+              <li class="muted">{{ openSessions() ? 'Aucune session' : 'Chargement…' }}</li>
+            }
+          </ul>
+          <div class="row" style="margin-top: 12px">
+            <button poadButton variant="text" size="sm" [loading]="busy() === 'sessions'" (click)="loadSessions()">
+              <poad-icon name="refresh" [size]="16" /> Actualiser
+            </button>
+          </div>
+        </poad-card>
+      </poad-tab>
+    </poad-tabs>
+  </section>
+}

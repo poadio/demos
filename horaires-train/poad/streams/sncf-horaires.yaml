@@ -1,0 +1,27 @@
+# Flux temps réel sncf-horaires (https://docs.poad.io/fr/flux-temps-reel/) : lu toutes les 30 s par le service streams
+title: "SNCF : horaires temps réel"
+template: sncf-horaires-temps-reel
+connection: transport-data-gouv
+transport: poll
+path: /resource/sncf-gtfs-rt-trip-updates
+every: 30s
+decoder: gtfs-rt
+records:
+  path: entity
+  each: trip_update.stop_time_update     # une ligne par arrêt de chaque trajet
+table: public.passages
+key: [trip_id, stop_id]
+columns:
+  trip_id: { type: text, from: trip_update.trip.trip_id }
+  stop_id: { type: text, from: $item.stop_id }
+  ordre: { type: integer, from: $index }
+  date_depart_trajet: { type: date, from: trip_update.trip.start_date }
+  etat_trajet: { type: text, from: trip_update.trip.schedule_relationship }
+  etat_arret: { type: text, from: $item.schedule_relationship }
+  arrivee: { type: timestamptz, from: $item.arrival.time }
+  retard_arrivee_s: { type: integer, from: $item.arrival.delay }
+  depart: { type: timestamptz, from: $item.departure.time }
+  retard_depart_s: { type: integer, from: $item.departure.delay }
+  maj_producteur: { type: timestamptz, from: trip_update.timestamp }
+snapshot: true                            # chaque réponse est l'état complet : un arrêt absent est retiré
+enabled: true

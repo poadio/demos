@@ -1,0 +1,16 @@
+{
+  "name": "horaires-train",
+  "private": true,
+  "description": "Démo poad : les trains en direct, un backend (poad/) et quatre applications (apps/)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "start:angular": "node scripts/start.mjs angular",
+    "start:next": "node scripts/start.mjs next",
+    "start:nuxt": "node scripts/start.mjs nuxt",
+    "start:vanilla": "node scripts/start.mjs vanilla"
+  },
+  "packageManager": "bun@1.4.4"
+}

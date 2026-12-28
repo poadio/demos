@@ -1,0 +1,39 @@
+/* Feuilles de @poadio/ui-core (une par composant utilisé), puis celles de l'application */
+@import '@poadio/ui-core/tokens.css';
+@import '@poadio/ui-core/base.css';
+@import '@poadio/ui-core/icon.css';
+@import '@poadio/ui-core/button.css';
+@import '@poadio/ui-core/field.css';
+@import '@poadio/ui-core/password.css';
+@import '@poadio/ui-core/meter.css';
+@import '@poadio/ui-core/select.css';
+@import '@poadio/ui-core/option-list.css';
+@import '@poadio/ui-core/floating.css';
+@import '@poadio/ui-core/sheet.css';
+@import '@poadio/ui-core/tooltip.css';
+@import '@poadio/ui-core/popover.css';
+@import '@poadio/ui-core/menu.css';
+@import '@poadio/ui-core/tabs.css';
+@import '@poadio/ui-core/tag.css';
+@import '@poadio/ui-core/message.css';
+@import '@poadio/ui-core/divider.css';
+@import '@poadio/ui-core/progress.css';
+@import '@poadio/ui-core/toast.css';
+@import '@poadio/ui-core/card.css';
+/* Table liée à un store (src/core/stores.ts). Autre composant : ajoutez sa feuille, ou remplacez toute la liste par
+   '@poadio/ui-core/styles/all.css' (tous les composants, 88 ko compressés) */
+@import '@poadio/ui-core/table.css';
+@import '@poadio/ui-core/paginator.css';
+@import '@poadio/ui-core/combo.css';
+@import '@poadio/ui-core/segmented.css';
+@import '@poadio/ui-core/map.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+@import './globals.css';
+@import './shell.css';
+@import './account.css';
+@import './trains.css';
+
+/* Un élément caché par la page l'est vraiment, même si sa classe le met en grille */
+[hidden] {
+  display: none !important;
+}

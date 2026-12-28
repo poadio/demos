@@ -1,0 +1,41 @@
+/* Mon compte (pages/app/account.vue) */
+/* Une adresse longue passe à la ligne au lieu de déborder sur un écran étroit */
+.account h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.account .logo {
+  width: 16px;
+  height: 16px;
+}
+.account .qr {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.account .qr img {
+  width: 180px;
+  height: 180px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+}
+.account .list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.account .list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.account .list .grow {
+  flex: 1;
+  min-width: 12ch;
+}

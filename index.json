@@ -24,6 +24,18 @@
       "min_engine": "0.93.28",
       "tags": ["rls", "auth", "fronts", "realtime", "seed"],
       "license": "MIT"
+    },
+    {
+      "id": "horaires-train",
+      "path": "horaires-train",
+      "title": { "fr": "Horaires de train", "en": "Train times" },
+      "description": {
+        "fr": "Les trains de la SNCF en direct : départs et arrivées de chaque gare, carte des retards, trains suivis sous RLS. Un seul backend (flux de données ouvertes, déclencheurs, temps réel) et quatre applications identiques : Angular, Next.js, Nuxt et sans framework.",
+        "en": "French trains, live: departures and arrivals for every station, a map of delays, followed trains under RLS. One backend (open data stream, triggers, realtime) and four identical applications: Angular, Next.js, Nuxt and no framework."
+      },
+      "min_engine": "0.94.0",
+      "tags": ["streams", "realtime", "maps", "rls", "auth", "angular", "next", "nuxt", "vanilla"],
+      "license": "MIT (données SNCF : ODbL)"
     }
   ]
 }
