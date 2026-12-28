@@ -1,0 +1,752 @@
+/* Cadre de l'application (rail, barre, canevas), compilé depuis le _layout.scss du starter Angular. */
+/*
+ * Layout de l'application.
+ *
+ * Un rail de navigation, une barre supérieure, un canevas flottant.
+ * Le rail obéit à un seul concept — sa visibilité :
+ *   .rail-drawer  il a quitté le flux et devient un tiroir
+ *   .drawer-open  le tiroir est déployé
+ *   .is-narrow    la fenêtre impose le tiroir, sans choix offert
+ *
+ * Aucune couleur en dur : tout vient des tokens `--poad-*` (voir `_tokens.scss`).
+ * Le thème sombre est porté par `.theme-dark` sur <html>.
+ */
+/* ═══════════════ ossature ═══════════════ */
+.layout-container {
+  --lay-rail: 238px;
+  display: grid;
+  grid-template-columns: var(--lay-rail) 1fr;
+  min-height: 100vh;
+  background: var(--poad-bg);
+  color: var(--poad-fg);
+  font-family: var(--poad-font);
+  font-size: var(--poad-font-size);
+  line-height: var(--poad-line);
+  position: relative;
+}
+
+/*
+ * Hors du flux, le rail est en `position: absolute`. Une colonne résiduelle à 0
+ * ferait basculer la colonne de droite dedans, qui s'effondrerait : on n'en
+ * garde qu'une seule.
+ */
+.layout-container.rail-drawer {
+  grid-template-columns: 1fr;
+}
+
+/* ═══════════════ rail ═══════════════ */
+.layout-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 10px 8px 12px;
+  /*
+   * Pas de filet à droite quand le rail est dans le flux : le canevas a déjà
+   * sa bordure et son angle arrondi — deux traits parallèles à quelques
+   * pixels d'écart, c'est laid.
+   */
+}
+
+.rail-drawer .layout-rail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 250px;
+  z-index: 1200;
+  background: var(--poad-surface);
+  border-right: 1px solid var(--poad-border-strong);
+  box-shadow: var(--poad-shadow-lg);
+  transform: translateX(-100%);
+}
+
+.rail-drawer.drawer-open .layout-rail {
+  transform: none;
+}
+
+/* Bande sensible du bord : rappelle le tiroir au survol. */
+.rail-hot {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  z-index: 1150;
+}
+.rail-hot::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--poad-accent);
+  opacity: 0;
+  transition: opacity var(--poad-dur) var(--poad-ease);
+}
+.rail-hot:hover::after {
+  opacity: 0.5;
+}
+
+.layout-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1180;
+  border: none;
+  padding: 0;
+  background: var(--poad-backdrop);
+}
+
+/* ---- en-tête du rail ---- */
+.rail-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  padding: 0 2px 0 4px;
+  flex: none;
+}
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  /* Seule tache d'accent pleine de l'interface. Ce qu'elle montre dit de quoi
+     parle l'application : logo, à défaut une icône choisie, à défaut l'initiale. */
+}
+.rail-brand .brand-mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--poad-accent);
+  color: var(--poad-fg-on-accent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.rail-brand .brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rail-brand .brand-initial {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.rail-brand .brand-name {
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: -0.025em;
+  color: var(--poad-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-btn {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  border-radius: var(--poad-radius-sm);
+  color: var(--poad-fg-muted);
+  cursor: pointer;
+  transition: background var(--poad-dur) var(--poad-ease), color var(--poad-dur) var(--poad-ease);
+}
+.rail-btn:hover {
+  background: var(--poad-accent-soft);
+  color: var(--poad-fg);
+}
+.rail-btn:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+.rail-btn {
+  /* Le cadenas est une commande d'état : il reste visible et coloré. */
+}
+.rail-btn.is-lock {
+  color: var(--poad-accent);
+}
+
+/* ---- recherche ---- */
+.rail-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  margin: 6px 2px 12px;
+  flex: none;
+  background: var(--poad-bg-subtle);
+  border: 1px solid var(--poad-border-strong);
+  border-radius: 9px;
+  color: var(--poad-fg-muted);
+}
+.rail-search:focus-within {
+  border-color: var(--poad-accent);
+  box-shadow: 0 0 0 3px var(--poad-ring);
+}
+.rail-search input {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--poad-fg);
+}
+.rail-search input::placeholder {
+  color: var(--poad-fg-muted);
+}
+.rail-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.rail-drawer .rail-search {
+  background: var(--poad-bg);
+}
+
+/* ---- menu ---- */
+/* L'hôte est l'enfant flex du rail : c'est lui qui occupe l'espace restant. */
+.layout-menu-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--poad-border-strong) transparent;
+}
+
+.menu-group-label {
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--poad-fg-muted);
+  padding: 14px 8px 6px;
+}
+.menu-group-label:first-child {
+  padding-top: 2px;
+}
+
+.menu-empty {
+  padding: 12px 8px;
+  font-size: 12.5px;
+  color: var(--poad-fg-muted);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font: inherit;
+  text-align: left;
+  color: var(--poad-fg-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--poad-dur) var(--poad-ease), color var(--poad-dur) var(--poad-ease);
+}
+.menu-item:hover {
+  background: var(--poad-accent-soft);
+  color: var(--poad-fg);
+}
+.menu-item:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+.menu-item.is-active {
+  background: var(--poad-accent-soft);
+  color: var(--poad-accent);
+  font-weight: 600;
+}
+.menu-item .poad-icon {
+  flex: none;
+}
+
+/*
+ * Un libellé long se tronque, il ne passe pas sur deux lignes : l'entrée a une
+ * hauteur fixe et déborderait. `min-width: 0` est indispensable — sans lui, un
+ * enfant flex refuse de rétrécir sous la largeur de son contenu, et
+ * `text-overflow` ne peut rien faire.
+ */
+.menu-label {
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-count,
+.menu-caret {
+  flex: none;
+  margin-left: auto;
+}
+
+.menu-count {
+  font-family: var(--poad-font-mono);
+  font-size: 10.5px;
+  color: var(--poad-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sous-menu : indentation par la typographie et une puce, sans trait. */
+.menu-submenu {
+  list-style: none;
+  margin: 2px 0;
+  padding: 0 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.menu-subitem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--poad-fg-muted);
+  text-decoration: none;
+  transition: color var(--poad-dur) var(--poad-ease), background var(--poad-dur) var(--poad-ease);
+}
+.menu-subitem:hover {
+  color: var(--poad-fg);
+  background: var(--poad-accent-soft);
+}
+.menu-subitem:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+.menu-subitem.is-active {
+  color: var(--poad-accent);
+  font-weight: 600;
+}
+.menu-subitem .menu-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+.menu-subitem.is-active .menu-dot {
+  opacity: 1;
+}
+
+/* ---- pied du rail ---- */
+.rail-foot {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 8px 8px 2px;
+  margin-top: 6px;
+  border-top: 1px solid var(--poad-border);
+}
+
+.rail-version {
+  margin-left: auto;
+  font-family: var(--poad-font-mono);
+  font-size: 10px;
+  color: var(--poad-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- poignée de redimensionnement ---- */
+.rail-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -5px;
+  width: 11px;
+  z-index: 5;
+  cursor: col-resize;
+  touch-action: none;
+}
+.rail-handle::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 5px;
+  width: 1px;
+  border-radius: 1px;
+  background: var(--poad-accent);
+  opacity: 0;
+  transition: opacity var(--poad-dur) var(--poad-ease), width var(--poad-dur) var(--poad-ease);
+}
+.rail-handle:hover::after, .rail-handle:focus-visible::after, .rail-handle.is-active::after {
+  opacity: 1;
+  width: 2px;
+}
+.rail-handle:focus-visible {
+  outline: none;
+}
+
+.layout-container.is-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+.layout-container.is-resizing .layout-rail,
+.layout-container.is-resizing .menu-item,
+.layout-container.is-resizing .menu-subitem {
+  transition: none;
+}
+
+/* ═══════════════ barre supérieure ═══════════════ */
+.layout-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 9px 9px 9px 0;
+}
+
+.rail-drawer .layout-main {
+  padding-left: 9px;
+}
+
+.layout-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  flex: none;
+  padding: 0 4px 0 6px;
+}
+
+.topbar-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  border-radius: var(--poad-radius);
+  color: var(--poad-fg-muted);
+  cursor: pointer;
+  transition: background var(--poad-dur) var(--poad-ease), color var(--poad-dur) var(--poad-ease);
+}
+.topbar-btn:hover {
+  background: var(--poad-accent-soft);
+  color: var(--poad-fg);
+}
+.topbar-btn:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+
+.project-mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--poad-accent-soft);
+  color: var(--poad-accent);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.project-title {
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-spacer {
+  flex: 1;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 8px 0 4px;
+  border: none;
+  background: none;
+  border-radius: var(--poad-radius-pill);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--poad-dur) var(--poad-ease);
+}
+.topbar-user:hover {
+  background: var(--poad-accent-soft);
+}
+.topbar-user:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+.topbar-user .user-avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--poad-accent);
+  color: var(--poad-fg-on-accent);
+  display: grid;
+  place-items: center;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.topbar-user .user-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.topbar-user .user-chevron {
+  flex: none;
+  color: var(--poad-fg-muted);
+}
+
+/* ═══════════════ canevas ═══════════════ */
+.layout-canvas {
+  flex: 1;
+  min-height: 0;
+  background: var(--poad-surface);
+  border: 1px solid var(--poad-border);
+  border-radius: var(--poad-radius-lg);
+  box-shadow: var(--poad-shadow-md);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.canvas-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  flex: none;
+}
+.canvas-head .canvas-crumb {
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--poad-fg-muted);
+  margin-bottom: 7px;
+}
+.canvas-head .canvas-title {
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  margin: 0;
+  color: var(--poad-fg);
+}
+.canvas-head .canvas-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.canvas-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 24px 24px;
+}
+
+.layout-icon-button {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: none;
+  background: none;
+  border-radius: var(--poad-radius);
+  color: var(--poad-fg-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.layout-icon-button:hover {
+  background: var(--poad-accent-soft);
+  color: var(--poad-fg);
+}
+.layout-icon-button:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+
+/* ═══════════════ fenêtre étroite ═══════════════ */
+/*
+ * On ne garde que des ICÔNES à droite de la barre : thème et identité.
+ * Et le titre de projet disparaît entièrement — entier ou rien, un titre
+ * tronqué dans une barre exiguë n'est que du bruit. La pastille suffit à
+ * identifier le projet, et le canevas porte le titre de page.
+ */
+.layout-container.is-narrow .project-title,
+.layout-container.is-narrow .topbar-user .user-name,
+.layout-container.is-narrow .topbar-user .user-chevron {
+  display: none;
+}
+.layout-container.is-narrow .topbar-user {
+  padding: 0;
+  gap: 0;
+}
+.layout-container.is-narrow .layout-main {
+  padding: 0;
+}
+.layout-container.is-narrow .layout-canvas {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.layout-container.is-narrow .layout-topbar {
+  padding: 0 8px;
+}
+.layout-container.is-narrow .canvas-head {
+  padding: 14px 16px 12px;
+}
+.layout-container.is-narrow .canvas-body {
+  padding: 0 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-rail,
+  .menu-item,
+  .menu-subitem,
+  .rail-btn,
+  .topbar-btn,
+  .topbar-user {
+    transition: none;
+  }
+}
+/* ═══════════════ ajouts du starter poad ═══════════════ */
+/* Bascule clair / sombre au pied du rail */
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--poad-radius-pill);
+  background: var(--poad-bg-subtle);
+  border: 1px solid var(--poad-border);
+}
+.theme-switch button {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  color: var(--poad-fg-muted);
+  cursor: pointer;
+  transition: background var(--poad-dur) var(--poad-ease), color var(--poad-dur) var(--poad-ease);
+}
+.theme-switch button:hover {
+  color: var(--poad-fg);
+}
+.theme-switch button.is-on {
+  background: var(--poad-surface);
+  color: var(--poad-accent);
+  box-shadow: var(--poad-shadow-sm);
+}
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--poad-ring);
+  outline-offset: 1px;
+}
+
+/* Utilisateur : nom + adresse sur deux lignes */
+.topbar-user {
+  height: auto;
+  min-height: 30px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.topbar-user .user-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+  min-width: 0;
+}
+.topbar-user .user-sub {
+  font-size: 10.5px;
+  color: var(--poad-fg-muted);
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-narrow .topbar-user .user-id {
+  display: none;
+}
+
+.topbar-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--poad-radius-pill);
+  background: var(--poad-accent);
+  color: var(--poad-fg-on-accent);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.topbar-signin:hover {
+  background: var(--poad-accent-hover);
+}
+
+/* ═══════════════ ajouts du starter Next.js ═══════════════ */
+
+/* Le tiroir ne glisse qu'une fois l'état du rail lu dans le navigateur :
+   sinon, en fenêtre étroite, on le verrait sortir à chaque chargement. */
+.layout-container.is-ready.rail-drawer .layout-rail {
+  transition: transform 180ms var(--poad-ease);
+}
+
+/* Avant l'hydratation, le serveur ne connaît pas la largeur de la fenêtre :
+   en fenêtre étroite, pas de rail dans le flux le temps de la lire. */
+@media (max-width: 991.98px) {
+  .layout-container:not(.is-ready) {
+    grid-template-columns: 1fr;
+  }
+  .layout-container:not(.is-ready) .layout-rail {
+    display: none;
+  }
+  .layout-container:not(.is-ready) .layout-main {
+    padding: 0;
+  }
+}

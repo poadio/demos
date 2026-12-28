@@ -19,6 +19,7 @@ secret (ni `secrets.toml`, ni `.env`). Les étapes sont écrites dans le puits d
 |---|---|
 | [`bdtheque`](bdtheque) | Catalogue de bandes dessinées (~20 000 albums) en lecture publique, collection de chacun sous RLS, couvertures dans un bucket public, six fonctions, un flow, une requête nommée, des tests pgTAP |
 | [`prets`](prets) | Prêts de matériel entre voisins, l'application de la vidéo « première application » : objets et emprunts, chacun voit tout et ne modifie que ses lignes (RLS), connexion par e-mail, une application (tableau, formulaire, temps réel), deux comptes d'essai |
+| [`horaires-train`](horaires-train) | Les trains de la SNCF en direct : départs et arrivées, carte des retards, trains suivis (RLS). Un backend (flux de données ouvertes, temps réel) et **quatre applications identiques** : Angular, Next.js, Nuxt, sans framework. Données ODbL |
 
 Pour **insérer un morceau** dans un projet existant (une page d'application, un exemple SQL, un modèle de flow), voir
 plutôt [`poadio/templates`](https://github.com/poadio/templates), proposé directement par la console et le MCP.
@@ -26,7 +27,8 @@ plutôt [`poadio/templates`](https://github.com/poadio/templates), proposé dire
 ### Ajouter une démo
 
 Un PR, avec un dossier `<id>/` qui contient `poad/` (migrations, seed, fonctions, flows, tests…), un `demo.json`
-(réglages à fusionner dans `config.toml`, lignes affichées après le clonage) et sa ligne dans `index.json`.
+(réglages à fusionner dans `config.toml`, lignes affichées après le clonage) et sa ligne dans `index.json`. Ses
+applications éventuelles vont dans `apps/<nom>/`, comme avec `poad create`.
 
 Règles :
 
@@ -36,7 +38,7 @@ Règles :
 - la CI vérifie la structure, cherche des secrets, puis clone chaque démo avec `poad init --from`, la démarre sur un
   vrai engine et lance `poad test`.
 
-Licence : MIT.
+Licence : MIT. Les données d'une démo peuvent avoir la leur, dite dans son README.
 
 ---
 
@@ -59,6 +61,7 @@ poad start
 |---|---|
 | [`bdtheque`](bdtheque) | Comic book catalogue (~20,000 albums) readable by everyone, each user's collection under RLS, covers in a public bucket, six functions, a flow, a named query, pgTAP tests |
 | [`prets`](prets) | Lending between neighbours, the app from the “first application” video: objects and loans, everyone sees everything and changes only their own rows (RLS), e-mail sign-in, an application (table, form, realtime), two test accounts |
+| [`horaires-train`](horaires-train) | French trains, live: departures and arrivals, map of delays, followed trains (RLS). One backend (open data stream, realtime) and **four identical applications**: Angular, Next.js, Nuxt, no framework. ODbL data |
 
 To **insert a piece** in an existing project (an application page, a SQL example, a flow model), see
 [`poadio/templates`](https://github.com/poadio/templates) instead, offered by the console and the MCP.
@@ -66,7 +69,8 @@ To **insert a piece** in an existing project (an application page, a SQL example
 ### Adding a demo
 
 A PR with a `<id>/` folder holding `poad/` (migrations, seed, functions, flows, tests…), a `demo.json` (settings merged
-into `config.toml`, lines shown after cloning) and its entry in `index.json`.
+into `config.toml`, lines shown after cloning) and its entry in `index.json`. Its applications, if any, go in
+`apps/<name>/`, as with `poad create`.
 
 Rules:
 
@@ -76,4 +80,4 @@ Rules:
 - CI checks the structure, scans for secrets, then clones each demo with `poad init --from`, starts it on a real engine
   and runs `poad test`.
 
-License: MIT.
+License: MIT. A demo's data may carry its own, stated in its README.

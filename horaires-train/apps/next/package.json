@@ -1,0 +1,38 @@
+{
+  "name": "next",
+  "title": "Horaires de train",
+  "description": "Démo poad : les trains en direct (Next.js)",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "serve": "next start",
+    "env": "node scripts/env.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "@poadio/client-js": "^0.11.5",
+    "@poadio/data": "^0.2.76",
+    "@poadio/ui-core": "^0.9.80",
+    "@poadio/ui-react": "^0.9.48",
+    "@swc/helpers": "^0.5.24",
+    "maplibre-gl": "^5.24.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~5.9.3"
+  },
+  "poad": {
+    "app": "next",
+    "port": 3300,
+    "from": "@poadio/starter-next@0.3.4"
+  }
+}

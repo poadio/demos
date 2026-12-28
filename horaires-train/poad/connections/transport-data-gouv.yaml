@@ -1,0 +1,7 @@
+# Point d'accès national aux données de transport (données ouvertes, sans clé)
+title: transport.data.gouv.fr (données ouvertes)
+base_url: https://proxy.transport.data.gouv.fr
+auth:
+  type: none
+allow:
+  methods: [GET]

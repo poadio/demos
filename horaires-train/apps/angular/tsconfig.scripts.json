@@ -1,0 +1,15 @@
+/* Vérification des scripts de développement (bun start, env.json, journaux, routes) : JavaScript lu par tsc, types de Node. */
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"]
+  },
+  "include": ["scripts/*.mjs"]
+}

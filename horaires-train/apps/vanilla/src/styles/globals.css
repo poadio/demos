@@ -1,0 +1,246 @@
+/*
+ * Palette de l'application. @poadio/ui-core lit ses tokens --poad-* dans ces
+ * variables (--surface-*, --text-*, --accent-*) ; le thème sombre est porté
+ * par la classe .theme-dark sur <html> (src/core/theme.ts).
+ */
+html:root {
+  --surface-ground: #f7f8fa;
+  --surface-section: #f1f3f6;
+  --surface-card: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-hover: #f1f3f6;
+  --surface-border: #e3e6ec;
+  --border-light: #cdd2db;
+  --text-primary: #161a23;
+  --text-secondary: #4a5263;
+  --text-muted: #8a91a0;
+  --poad-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --poad-accent: #4f46e5;
+  --poad-accent-hover: #4338ca;
+  --poad-accent-soft: rgba(79, 70, 229, 0.1);
+  --poad-ring: rgba(79, 70, 229, 0.45);
+}
+html.theme-dark {
+  --surface-ground: #0d0f14;
+  --surface-section: #12151c;
+  --surface-card: #161a22;
+  --surface-overlay: #1b2029;
+  --surface-hover: #212734;
+  --bg-elevated: #262d3a;
+  --surface-border: #272e3b;
+  --border-light: #384152;
+  --input-bg: #12151c;
+  --input-border: #384152;
+  --text-primary: #e7e9ef;
+  --text-secondary: #b3b9c6;
+  --text-muted: #7d8595;
+  --poad-accent: #818cf8;
+  --poad-accent-hover: #a5b4fc;
+  --poad-accent-soft: rgba(129, 140, 248, 0.16);
+  --poad-ring: rgba(129, 140, 248, 0.5);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--poad-bg);
+  color: var(--poad-fg);
+  font-family: var(--poad-font);
+}
+
+/* Mise en page commune des pages */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+.page-wide {
+  max-width: 1040px;
+}
+.page-narrow {
+  max-width: 460px;
+}
+.page h1 {
+  font-size: 22px;
+  margin: 0;
+}
+/* Contenu d'un onglet : cartes et messages empilés */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+}
+.lead {
+  margin: 0;
+  color: var(--text-secondary, #555);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form > .poad-button {
+  align-self: flex-start;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.muted {
+  color: var(--text-secondary, #555);
+  font-size: 13px;
+}
+.mono {
+  font-family: var(--poad-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+code {
+  overflow-wrap: anywhere;
+  font-family: var(--poad-font-mono, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+dl.props {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+dl.props dt {
+  color: var(--text-secondary, #555);
+}
+dl.props dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+pre.json {
+  margin: 0;
+  padding: 12px;
+  max-height: 360px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--poad-bg-subtle);
+  font: 12px/1.5 var(--poad-font-mono, ui-monospace, monospace);
+}
+a {
+  color: var(--poad-accent);
+}
+
+/* Attente d'une garde (session pas encore lue) */
+.pending {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  color: var(--poad-fg-muted);
+}
+
+/* Logo + nom (src/components/common.ts) */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+}
+.brand-logo {
+  flex: none;
+  border-radius: 25%;
+}
+.brand-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.brand-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand-ver {
+  font-family: var(--poad-font-mono);
+  font-size: 10px;
+  color: var(--poad-fg-muted);
+}
+
+/* Pages hors du cadre : connexion, MFA, nouveau mot de passe, configuration */
+.screen {
+  display: grid;
+  /* Une colonne qui ne dépasse jamais l'écran : sans minmax(0, …), la largeur
+     minimale des onglets élargirait la page au-delà de 390 px */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+  background: var(--poad-bg);
+}
+.screen-top {
+  place-items: start center;
+  padding-top: 48px;
+}
+.auth {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.auth-head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 4px;
+}
+.auth-head a {
+  color: inherit;
+  text-decoration: none;
+}
+.auth-head h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.providers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.provider-logo {
+  width: 18px;
+  height: 18px;
+}
+.home-link {
+  color: inherit;
+  text-decoration: none;
+}
+.setup ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+/* Choix de la langue : même pastille que la bascule de thème */
+.locale-switch {
+  margin-left: 6px;
+}
+.locale-switch button {
+  width: auto;
+  min-width: 26px;
+  padding: 0 6px;
+  font: 600 10px/1 var(--poad-font);
+  letter-spacing: 0.04em;
+}
