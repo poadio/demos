@@ -1,0 +1,89 @@
+{
+  "name": "envoyer-reponse",
+  "title": "Un agent valide : envoyer la réponse",
+  "steps": [
+    {
+      "id": "message",
+      "name": "message",
+      "type": "trigger",
+      "trigger": {
+        "kind": "database",
+        "table": "public.messages",
+        "events": [
+          "insert"
+        ]
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "filtre",
+      "name": "filtre",
+      "type": "if",
+      "params": {
+        "left": "{{ trigger.record.auteur }}",
+        "op": "eq",
+        "right": "agent"
+      },
+      "position": {
+        "x": 260,
+        "y": 0
+      }
+    },
+    {
+      "id": "courrier",
+      "name": "courrier",
+      "type": "call",
+      "call": "support.courrier",
+      "params": {
+        "message": "{{ trigger.record.id }}"
+      },
+      "retry": {
+        "count": 2,
+        "delaySeconds": 5,
+        "backoff": "exponential"
+      },
+      "position": {
+        "x": 520,
+        "y": 0
+      }
+    },
+    {
+      "id": "envoyer",
+      "name": "envoyer",
+      "type": "email",
+      "params": {
+        "to": "{{ steps.courrier.to }}",
+        "subject": "{{ steps.courrier.subject }}",
+        "text": "{{ steps.courrier.text }}",
+        "tag": "support"
+      },
+      "retry": {
+        "count": 2,
+        "delaySeconds": 5,
+        "backoff": "exponential"
+      },
+      "position": {
+        "x": 780,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "message",
+      "to": "filtre"
+    },
+    {
+      "from": "filtre",
+      "port": "true",
+      "to": "courrier"
+    },
+    {
+      "from": "courrier",
+      "to": "envoyer"
+    }
+  ]
+}

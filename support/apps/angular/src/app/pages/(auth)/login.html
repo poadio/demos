@@ -1,0 +1,129 @@
+<section class="auth">
+  <div class="head">
+    <a routerLink="/"><app-brand [size]="32" /></a>
+    <h1>Connexion</h1>
+<p class="essai">En local, entrez avec <b>lea@support.test</b> (cliente) ou <b>sam@support.test</b> (équipe), mot de passe <b>support-demo</b>.</p>
+  </div>
+
+  <poad-card>
+    <poad-tabs [value]="tab()" (valueChange)="changeTab($event)" variant="line" stretch scrollable>
+      <poad-tab value="password" label="Mot de passe">
+        <form class="form" (ngSubmit)="signIn()">
+          <poad-field label="Adresse e-mail" required>
+            <input poadInput type="email" name="email" [(ngModel)]="email" autocomplete="username" required />
+          </poad-field>
+          <poad-field plain label="Mot de passe" required>
+            <poad-password name="password" [(ngModel)]="password" toggleMask autocomplete="current-password" />
+          </poad-field>
+          <div class="row">
+            <button poadButton type="submit" [loading]="busy()" [disabled]="!email() || !password() || blocked()">
+              <poad-icon name="log-in" [size]="16" /> Se connecter
+            </button>
+            <button poadButton type="button" variant="text" (click)="changeTab('recovery')">Mot de passe oublié ?</button>
+          </div>
+        </form>
+      </poad-tab>
+
+      <poad-tab value="signup" label="Inscription">
+        @if (sent()?.type === 'signup') {
+          <ng-container *ngTemplateOutlet="codeForm; context: { label: 'Code de confirmation', canResend: true }" />
+        } @else {
+          <form class="form" (ngSubmit)="signUp()">
+            <poad-field label="Nom" optionalText="facultatif">
+              <input poadInput name="name" [(ngModel)]="name" autocomplete="name" />
+            </poad-field>
+            <poad-field label="Adresse e-mail" required>
+              <input poadInput type="email" name="email" [(ngModel)]="email" autocomplete="email" required />
+            </poad-field>
+            <poad-field plain label="Mot de passe" required hint="8 caractères au moins">
+              <poad-password name="password" [(ngModel)]="password" toggleMask feedback autocomplete="new-password" />
+            </poad-field>
+            <button poadButton type="submit" [loading]="busy()" [disabled]="!email() || !password() || blocked()">
+              <poad-icon name="user-plus" [size]="16" /> Créer le compte
+            </button>
+          </form>
+        }
+      </poad-tab>
+
+      <poad-tab value="otp" label="Lien magique">
+        @if (sent()?.type === 'email') {
+          <ng-container *ngTemplateOutlet="codeForm; context: { label: 'Code reçu par e-mail' }" />
+        } @else {
+          <form class="form" (ngSubmit)="sendLink()">
+            <p class="muted">Un e-mail avec un lien et un code à 6 chiffres. Le compte est créé s’il n’existe pas.</p>
+            <poad-field label="Adresse e-mail" required>
+              <input poadInput type="email" name="email" [(ngModel)]="email" autocomplete="email" required />
+            </poad-field>
+            <button poadButton type="submit" [loading]="busy()" [disabled]="!email() || blocked()">
+              <poad-icon name="mail" [size]="16" /> Envoyer
+            </button>
+          </form>
+        }
+      </poad-tab>
+
+      <poad-tab value="recovery" label="Oubli">
+        @if (sent()?.type === 'recovery') {
+          <ng-container *ngTemplateOutlet="codeForm; context: { label: 'Code de réinitialisation' }" />
+        } @else {
+          <form class="form" (ngSubmit)="sendRecovery()">
+            <p class="muted">Le lien de l’e-mail ramène ici pour choisir un nouveau mot de passe.</p>
+            <poad-field label="Adresse e-mail" required>
+              <input poadInput type="email" name="email" [(ngModel)]="email" autocomplete="email" required />
+            </poad-field>
+            <button poadButton type="submit" [loading]="busy()" [disabled]="!email() || blocked()">
+              <poad-icon name="key-round" [size]="16" /> Envoyer le lien
+            </button>
+          </form>
+        }
+      </poad-tab>
+    </poad-tabs>
+    @if (captcha(); as c) {
+      <app-captcha [provider]="c.provider" [siteKey]="c.siteKey" (token)="captchaToken.set($event)" />
+    }
+  </poad-card>
+
+  @if (auth.settings()) {
+    <poad-divider />
+    <div class="providers">
+      <span class="muted">Ou continuer avec</span>
+      @for (p of auth.oauthProviders(); track p) {
+        <button poadButton variant="outline" block [loading]="pending() === p" (click)="oauth(p)">
+          @if (logo(p); as src) {
+            <img class="logo" [src]="src" alt="" />
+          } @else {
+            <poad-icon name="log-in" [size]="16" />
+          }
+          Continuer avec {{ label(p) }}
+        </button>
+      } @empty {
+        <span class="muted">Aucun fournisseur OAuth sur ce projet (Keycloak local : <code>poad run kc</code>).</span>
+      }
+      @if (auth.settings()?.external?.['anonymous_users']) {
+        <button poadButton variant="text" severity="secondary" block (click)="anonymous()" [loading]="busy() && pending() === 'anonymous'" [disabled]="blocked()">
+          <poad-icon name="ghost" [size]="16" /> Continuer sans compte
+        </button>
+      }
+    </div>
+  }
+</section>
+
+<ng-template #codeForm let-label="label" let-canResend="canResend">
+  <form class="form" (ngSubmit)="verify()">
+    <poad-message severity="info" variant="soft" size="sm">
+      E-mail envoyé à <strong>{{ sent()?.email }}</strong>. Cliquez sur le lien, ou saisissez le code.
+      @if (auth.config()?.mail; as mail) {
+        <a [href]="mail" target="_blank" rel="noopener">Ouvrir la boîte de test</a>
+      }
+    </poad-message>
+    <poad-field [label]="label" required>
+      <input poadInput mono name="code" [(ngModel)]="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+    </poad-field>
+    <div class="row">
+      <button poadButton type="submit" [loading]="busy()" [disabled]="code().length !== 6">Valider</button>
+      @if (canResend) {
+        <button poadButton type="button" variant="text" (click)="resend()">Renvoyer</button>
+      }
+      <button poadButton type="button" variant="text" (click)="sent.set(null)">Changer d’adresse</button>
+    </div>
+  </form>
+</ng-template>

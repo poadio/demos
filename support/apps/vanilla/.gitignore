@@ -1,0 +1,32 @@
+# Dépendances
+/node_modules
+
+# Vite
+/dist
+*.tsbuildinfo
+
+# Tests
+/coverage
+
+# Divers
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Projet poad local : secrets et données (poad/config.toml et poad/migrations sont versionnés)
+/poad/secrets.toml
+/poad/local.toml
+/poad/data
+/public/env.json
+/public/poad.json
+# Keycloak local (secrets de test)
+/dev/keycloak
+
+# Variables locales
+.env.local
+.env.*.local

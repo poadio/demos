@@ -1,0 +1,66 @@
+{
+  "name": "preparer-reponse",
+  "title": "Un client écrit : préparer une réponse",
+  "steps": [
+    {
+      "id": "message",
+      "name": "message",
+      "type": "trigger",
+      "trigger": {
+        "kind": "database",
+        "table": "public.messages",
+        "events": [
+          "insert"
+        ]
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "filtre",
+      "name": "filtre",
+      "type": "if",
+      "params": {
+        "left": "{{ trigger.record.auteur }}",
+        "op": "eq",
+        "right": "client"
+      },
+      "position": {
+        "x": 260,
+        "y": 0
+      }
+    },
+    {
+      "id": "preparer",
+      "name": "preparer",
+      "type": "call",
+      "call": "support.preparer",
+      "params": {
+        "message": "{{ trigger.record.id }}"
+      },
+      "retry": {
+        "count": 2,
+        "delaySeconds": 5,
+        "backoff": "exponential"
+      },
+      "timeoutSeconds": 70,
+      "position": {
+        "x": 520,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "message",
+      "to": "filtre"
+    },
+    {
+      "from": "filtre",
+      "port": "true",
+      "to": "preparer"
+    }
+  ]
+}

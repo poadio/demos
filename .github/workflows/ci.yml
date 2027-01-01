@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [bdtheque, prets, horaires-train, quiz]
+        demo: [bdtheque, prets, horaires-train, quiz, support]
     env:
       POAD_DEMOS_INDEX_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/index.json
       POAD_DEMOS_ARCHIVE_URL: https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}
@@ -45,6 +45,9 @@ jobs:
       - name: Une partie entière sur le vrai salon
         if: matrix.demo == 'quiz'
         run: cd "$RUNNER_TEMP/essai" && node scripts/partie.mjs
+      - name: Un client écrit, un agent valide, le client lit
+        if: matrix.demo == 'support'
+        run: cd "$RUNNER_TEMP/essai" && node scripts/parcours.mjs
       - name: Ligne du clonage dans le puits
         run: cd "$RUNNER_TEMP/essai" && poad logs cli since=30m event=demo_cloned | grep 'demos/'
       - name: Journaux en cas d'échec
@@ -59,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [horaires-train, quiz]
+        demo: [horaires-train, quiz, support]
         app: [angular, next, nuxt, vanilla]
     defaults:
       run:
@@ -75,7 +78,7 @@ jobs:
       - name: Le même fichier de stores dans les quatre applications
         run: for f in ../next/src ../nuxt/app ../angular/src/app; do cmp ../vanilla/src/core/stores.ts $f/core/stores.ts || exit 1; done
       - name: Le même dessin dans les quatre applications
-        if: matrix.demo == 'quiz'
+        if: matrix.demo != 'horaires-train'
         run: node ../../scripts/copier.mjs --verifier
       - run: bun run typecheck
       - run: bun run test

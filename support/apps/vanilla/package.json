@@ -1,0 +1,33 @@
+{
+  "name": "vanilla",
+  "title": "Support client",
+  "description": "Démo poad : le support client (sans framework)",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "env": "node scripts/env.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "@poadio/client-js": "^0.11.5",
+    "@poadio/data": "^0.2.76",
+    "@poadio/ui-core": "^0.9.80",
+    "@poadio/ui-elements": "^0.9.53"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "~5.9.3",
+    "vite": "8.4.6"
+  },
+  "poad": {
+    "app": "vanilla",
+    "port": 5300,
+    "from": "@poadio/starter-vanilla@0.1.2"
+  }
+}

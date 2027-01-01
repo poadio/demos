@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support client</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <!-- Thème choisi avant le premier affichage : pas d'éclair blanc (clé app.theme, src/core/theme.ts) -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('app.theme');
+          var d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('theme-dark', d);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

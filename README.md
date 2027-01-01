@@ -21,6 +21,7 @@ secret (ni `secrets.toml`, ni `.env`). Les étapes sont écrites dans le puits d
 | [`prets`](prets) | Prêts de matériel entre voisins, l'application de la vidéo « première application » : objets et emprunts, chacun voit tout et ne modifie que ses lignes (RLS), connexion par e-mail, une application (tableau, formulaire, temps réel), deux comptes d'essai |
 | [`horaires-train`](horaires-train) | Les trains de la SNCF en direct : départs et arrivées, carte des retards, trains suivis (RLS). Un backend (flux de données ouvertes, temps réel) et **quatre applications identiques** : Angular, Next.js, Nuxt, sans framework. Données ODbL |
 | [`quiz`](quiz) | Un quiz en direct : le grand écran anime, les téléphones répondent, le podium tombe. Un salon temps réel tient la partie et garde les bonnes réponses côté serveur. **Quatre applications identiques** : Angular, Next.js, Nuxt, sans framework |
+| [`support`](support) | Le support client : un client écrit, l'IA prépare une réponse, un humain la relit et l'envoie. Flows, IA, e-mail, et un brouillon que le client ne voit jamais. **Quatre applications identiques** : Angular, Next.js, Nuxt, sans framework |
 
 Pour **insérer un morceau** dans un projet existant (une page d'application, un exemple SQL, un modèle de flow), voir
 plutôt [`poadio/templates`](https://github.com/poadio/templates), proposé directement par la console et le MCP.
@@ -64,6 +65,7 @@ poad start
 | [`prets`](prets) | Lending between neighbours, the app from the “first application” video: objects and loans, everyone sees everything and changes only their own rows (RLS), e-mail sign-in, an application (table, form, realtime), two test accounts |
 | [`horaires-train`](horaires-train) | French trains, live: departures and arrivals, map of delays, followed trains (RLS). One backend (open data stream, realtime) and **four identical applications**: Angular, Next.js, Nuxt, no framework. ODbL data |
 | [`quiz`](quiz) | A live quiz: the big screen hosts, phones answer, the podium drops. A realtime room runs the game and keeps the right answers on the server. **Four identical applications**: Angular, Next.js, Nuxt, no framework |
+| [`support`](support) | Customer support: a customer writes, AI drafts an answer, a human reviews and sends it. Flows, AI, e-mail, and a draft the customer never sees. **Four identical applications**: Angular, Next.js, Nuxt, no framework |
 
 To **insert a piece** in an existing project (an application page, a SQL example, a flow model), see
 [`poadio/templates`](https://github.com/poadio/templates) instead, offered by the console and the MCP.

@@ -1,0 +1,11 @@
+# Généré par poad : propre à chaque machine, jamais versionné
+data/
+secrets.toml
+local.toml
+backups/
+branches/
+# Généré par poad : types de l'éditeur des fonctions (poad start les repose)
+functions/.poad/
+functions/tsconfig.json
+# Posé par poad start pour garder le dossier des applications : jamais un fichier qui bloque un git checkout
+fronts/.gitkeep

@@ -1,0 +1,9 @@
+{
+  "id": "support",
+  "config": { "valkey": { "autostart": true }, "ai": { "default_provider": "anthropic" } },
+  "next": [
+    "Next: bun start (the backend, then the four applications: Angular 4300, Next.js 3300, Nuxt 3400, no framework 5300).",
+    "Sign in as lea@support.test (customer) in one window and sam@support.test (team) in another, password support-demo.",
+    "Real AI drafts: poad ai login anthropic. Without a key, the drafts are labelled as examples. README.md tells the rest."
+  ]
+}
