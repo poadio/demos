@@ -20,7 +20,7 @@ bun start                      # le backend, puis les quatre applications
 | Nuxt | http://localhost:3400 | `bun run start:nuxt` |
 | Sans framework | http://localhost:5300 | `bun run start:vanilla` |
 
-Il faut Docker, [bun](https://bun.sh) et le CLI (`npm install -g poad`), engine 0.94.1 au moins.
+Il faut Docker, [bun](https://bun.sh) et le CLI (`npm install -g poad`), engine 0.94.3 au moins.
 
 À essayer : ouvre deux fenêtres, dont une privée. Dans la première, entre avec `lea@support.test` et écris une demande ;
 dans la seconde, avec `sam@support.test`, relis la réponse et envoie-la. Elle arrive chez Léa sans recharger. Mot de
@@ -83,7 +83,7 @@ bun start                      # the backend, then the four applications
 ```
 
 Angular runs on port 4300, Next.js on 3300, Nuxt on 3400, the framework-free one on 5300 (`bun run start:next` runs a
-single one). You need Docker, [bun](https://bun.sh) and the CLI (`npm install -g poad`), engine 0.94.1 or later. To try
+single one). You need Docker, [bun](https://bun.sh) and the CLI (`npm install -g poad`), engine 0.94.3 or later. To try
 it: sign in as `lea@support.test` (customer) in one window and as `sam@support.test` (team) in a private one, password
 `support-demo`.
 

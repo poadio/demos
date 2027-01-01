@@ -60,7 +60,7 @@
         "fr": "Un client écrit, l’IA trie et prépare une réponse, un humain la relit et l’envoie. Flows, IA, e-mail et règles d’accès : le client ne voit jamais le brouillon. Un seul backend et quatre applications identiques : Angular, Next.js, Nuxt et sans framework.",
         "en": "A customer writes, AI sorts and drafts an answer, a human reviews and sends it. Flows, AI, e-mail and access rules: the customer never sees the draft. One backend and four identical applications: Angular, Next.js, Nuxt and no framework."
       },
-      "min_engine": "0.94.1",
+      "min_engine": "0.94.3",
       "tags": ["flows", "ai", "realtime", "rls", "angular", "next", "nuxt", "vanilla"],
       "license": "MIT"
     }
