@@ -1,0 +1,9 @@
+{
+  "id": "quiz",
+  "config": {},
+  "next": [
+    "Next: bun start (the backend, then the four applications: Angular 4300, Next.js 3300, Nuxt 3400, no framework 5300).",
+    "Alone? Host a quiz, add the robots, start, and answer on the big screen.",
+    "One application only: bun run start:angular (or next, nuxt, vanilla). README.md tells the rest."
+  ]
+}

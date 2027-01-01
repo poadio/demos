@@ -1,0 +1,220 @@
+/*
+ * LE DESSIN DU QUIZ, le même fichier dans les quatre applications.
+ *
+ * Du papier découpé : une couleur inonde la scène (celle du quiz), l'encre écrit dessus, et quatre formes reviennent
+ * partout : étoile, lune, croix, goutte. Une réponse se reconnaît à sa forme autant qu'à sa couleur.
+ */
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+html:root {
+  --encre: #17142e;
+  --encre-douce: #4b4763;
+  --papier: #fffdf7;
+  --corail: #ff7a66;
+  --soleil: #ffc53d;
+  --violet: #b09aff;
+  --menthe: #2fd0a0;
+  --azur: #62b6ff;
+  --poad-font: 'Bricolage', system-ui, sans-serif;
+  --poad-accent: var(--encre);
+  --poad-accent-hover: #2d2950;
+  --poad-fg-on-accent: var(--papier);
+  --poad-ring: #17142e;
+  color-scheme: light;
+}
+html, body { margin: 0; }
+body { background: var(--papier); color: var(--encre); font-family: var(--poad-font); -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+[hidden] { display: none !important; }
+
+/* ── la scène ── */
+.scene {
+  --fond: var(--soleil); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: clamp(20px, 3vh, 36px);
+  min-height: 100dvh; padding: clamp(18px, 3vw, 44px); background: var(--fond); transition: background-color .5s;
+}
+[data-theme='corail'] { --fond: var(--corail); }
+[data-theme='menthe'] { --fond: var(--menthe); }
+[data-theme='azur'] { --fond: var(--azur); }
+[data-theme='soleil'] { --fond: var(--soleil); }
+.scene.nuit { --fond: var(--encre); color: var(--papier); --poad-ring: var(--papier); }
+.centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 2.6vh, 28px); text-align: center; }
+
+/* ── les quatre formes ── */
+.forme { display: inline-block; flex: none; width: 1em; height: 1em; background: currentColor; }
+.f0 { clip-path: polygon(50% 0, 62% 20%, 85% 15%, 80% 38%, 100% 50%, 80% 62%, 85% 85%, 62% 80%, 50% 100%, 38% 80%, 15% 85%, 20% 62%, 0 50%, 20% 38%, 15% 15%, 38% 20%); }
+.f1 { clip-path: ellipse(50% 78% at 50% 89%); }
+.f2 { clip-path: polygon(32% 0, 68% 0, 68% 32%, 100% 32%, 100% 68%, 68% 68%, 68% 100%, 32% 100%, 32% 68%, 0 68%, 0 32%, 32% 32%); }
+.f3 { border-radius: 0 50% 50% 50%; }
+.decor { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.decor .forme { position: absolute; color: var(--encre); opacity: .07; animation: flotter 16s ease-in-out infinite alternate; }
+.decor .f0 { font-size: 30vmin; right: -6vmin; top: 8vh; }
+.decor .f1 { font-size: 46vmin; left: -12vmin; bottom: -14vmin; animation-duration: 21s; }
+.decor .f2 { font-size: 15vmin; left: 42%; top: -4vmin; animation-duration: 19s; }
+.decor .f3 { font-size: 24vmin; right: 14%; bottom: -9vmin; animation-duration: 24s; }
+.nuit .decor .forme { color: var(--papier); opacity: .045; }
+@keyframes flotter { to { transform: translate(2vmin, -3vmin) rotate(24deg); } }
+
+/* ── textes ── */
+.geant { font-size: clamp(56px, 12vw, 168px); font-weight: 800; line-height: .86; letter-spacing: -.045em; }
+.enonce { max-width: 22ch; font-size: clamp(32px, 5.6vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.enonce.petit { max-width: 32ch; font-size: clamp(26px, 3.6vw, 54px); line-height: 1.06; }
+.titre { font-size: clamp(26px, 3.2vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -.025em; }
+.texte { max-width: 46ch; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.45; text-wrap: pretty; }
+.discret { font-size: 16px; line-height: 1.4; color: var(--encre-douce); }
+
+/* ── boutons : ceux de @poadio/ui, en plus grand ── */
+.action .poad-button, .tuile .poad-button, .avatars .poad-button { font-family: var(--poad-font); }
+.action { display: flex; flex-wrap: wrap; gap: 14px; }
+.action .poad-button { block-size: 56px; padding-inline: 26px; border-radius: 999px; font-size: 19px; font-weight: 700; }
+.nuit .action .poad-button { --poad-accent: var(--papier); --poad-accent-hover: #e9e4d6; --poad-fg-on-accent: var(--encre); }
+.action .poad-button.var-outline { border-width: 2px; }
+.poad-button:focus-visible { outline: 3px solid var(--poad-ring); outline-offset: 3px; }
+
+/* ── haut de l'écran ── */
+.haut { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(16px, 1.4vw, 21px); font-weight: 700; }
+.marque { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.marque .emoji { font-size: 1.9em; line-height: 1; }
+.marque img { width: 40px; height: 40px; }
+.pastille { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── accueil ── */
+.scene.accueil { min-height: min(100dvh, 860px); }
+.ouverture { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
+.ouverture > div { display: grid; gap: 28px; }
+.carte { display: grid; gap: 20px; padding: clamp(24px, 2.6vw, 38px); border-radius: 32px; background: var(--papier); color: var(--encre); }
+.carte .poad-otp { --poad-otp-w: clamp(40px, 4.2vw, 56px); --poad-otp-h: clamp(54px, 5vw, 70px); flex-wrap: nowrap; justify-content: space-between; }
+.carte .poad-otp .poad-otp__box { border: 2px solid #d9d3c3; border-radius: 16px; background: #fff; font: 800 30px/1 var(--poad-font); color: var(--encre); }
+.carte .poad-otp .poad-otp__box:focus, .carte .poad-otp .poad-otp__box.is-filled { border-color: var(--encre); }
+.suite { display: grid; gap: 28px; padding: clamp(40px, 7vh, 84px) clamp(18px, 3vw, 44px); }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.quiz { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 330px; padding: 26px; border-radius: 32px; background: var(--fond); }
+.quiz > .forme { position: absolute; right: -34px; top: -34px; font-size: 180px; color: var(--encre); opacity: .08; }
+.quiz .emoji { font-size: 76px; line-height: 1; }
+.quiz .titre { font-size: clamp(26px, 2.5vw, 38px); }
+.quiz p { font-size: 17px; line-height: 1.35; }
+.quiz .action { margin-top: auto; padding-top: 14px; }
+.podiums { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.podiums li { display: grid; gap: 10px; padding: 20px 24px; border-radius: 24px; background: #f3eee0; }
+.podiums b { font-size: 19px; }
+.podiums span { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; }
+
+/* ── salle d'attente (écran) ── */
+.salle { flex: 1; display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 88px); }
+.invitation { justify-items: center; text-align: center; }
+.invitation .poad-qrcode { --poad-qrcode-size: 250px; width: 250px; padding: 0; }
+.invitation .poad-qrcode .qr__svg { box-shadow: none; }
+.code { font-size: clamp(52px, 5.4vw, 76px); font-weight: 800; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.invitation .discret { overflow-wrap: anywhere; }
+.attente { display: grid; gap: 30px; }
+.joueurs { display: flex; flex-wrap: wrap; gap: 12px; }
+.joueurs li { display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--papier); color: var(--encre); font-size: 20px; font-weight: 700; animation: surgir .45s cubic-bezier(.2, 1.5, .4, 1) backwards; }
+.rond { display: inline-grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #f3eee0; font-size: 25px; line-height: 1; }
+@keyframes surgir { from { transform: scale(.4); opacity: 0; } }
+
+/* ── question ── */
+.jauge { width: min(560px, 80%); height: 14px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--encre) 16%, transparent); }
+.jauge i { display: block; height: 100%; border-radius: inherit; background: var(--encre); animation: remplir 3.5s linear both; }
+@keyframes remplir { from { width: 0; } to { width: 100%; } }
+.chrono { --part: 100; display: grid; place-items: center; width: clamp(84px, 8vw, 128px); aspect-ratio: 1; border-radius: 50%; font-size: clamp(32px, 3.2vw, 52px); font-weight: 800; font-variant-numeric: tabular-nums;
+  background: radial-gradient(closest-side, var(--encre) 80%, transparent 81%), conic-gradient(var(--soleil) calc(var(--part) * 1%), rgba(255, 253, 247, .16) 0); }
+.chrono.presse { background: radial-gradient(closest-side, var(--encre) 80%, transparent 81%), conic-gradient(var(--corail) calc(var(--part) * 1%), rgba(255, 253, 247, .16) 0); }
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 20px); width: 100%; }
+.tuile { position: relative; overflow: hidden; display: flex; align-items: center; gap: clamp(14px, 1.5vw, 24px); min-height: clamp(84px, 13vh, 148px); padding: 16px clamp(18px, 2vw, 32px); border-radius: 26px; background: var(--teinte); color: var(--encre);
+  font-size: clamp(20px, 2.3vw, 36px); font-weight: 700; line-height: 1.1; text-align: left; transition: opacity .4s; }
+.tuile .forme { position: relative; font-size: clamp(34px, 3.2vw, 54px); }
+.tuile > span { position: relative; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tuile > b { position: relative; font-size: 1.15em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.t0 { --teinte: var(--soleil); } .t1 { --teinte: var(--corail); } .t2 { --teinte: var(--violet); } .t3 { --teinte: var(--menthe); }
+.tuile .barre { position: absolute; inset: 0 auto 0 0; background: rgba(255, 255, 255, .34); animation: grandir .7s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes grandir { from { width: 0; } }
+.tuile.fausse { opacity: .5; }
+.tuile.bonne { outline: 5px solid var(--papier); outline-offset: 4px; }
+.pied { width: 100%; text-align: left; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+
+/* ── classement ── */
+.classement { display: grid; gap: 12px; width: min(900px, 100%); }
+.classement li { display: grid; grid-template-columns: 1.6em auto 1fr auto auto; align-items: center; gap: 16px; padding: 11px 26px 11px 20px; border-radius: 99px; background: var(--papier); font-size: clamp(18px, 1.9vw, 27px); font-weight: 700; text-align: left; animation: monter .5s cubic-bezier(.2, .9, .3, 1) backwards; }
+.classement li:nth-child(2) { animation-delay: .07s; } .classement li:nth-child(3) { animation-delay: .14s; } .classement li:nth-child(4) { animation-delay: .21s; } .classement li:nth-child(5) { animation-delay: .28s; }
+.classement li:first-child { background: var(--encre); color: var(--papier); }
+.classement .nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.classement .gain { font-size: .74em; opacity: .7; }
+.classement .total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@keyframes monter { from { transform: translateY(36px); opacity: 0; } }
+
+/* ── podium ── */
+.marches { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 1.4vw, 20px); width: min(880px, 100%); }
+.marches li { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 8px; animation: monter .7s cubic-bezier(.2, 1.2, .3, 1) backwards; }
+.marches .avatar { font-size: clamp(50px, 7vw, 92px); line-height: 1.1; }
+.marches .nom { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(18px, 2.2vw, 32px); font-weight: 800; }
+.marches .bloc { display: grid; align-content: start; justify-items: center; width: 100%; padding-top: 16px; border-radius: 28px 28px 0 0; background: var(--papier); font-size: clamp(40px, 6vw, 84px); font-weight: 800; line-height: 1; }
+.marches .bloc small { margin-top: 10px; font-size: clamp(14px, 1.3vw, 20px); font-weight: 600; line-height: 1.2; }
+.rang1 .bloc { height: clamp(190px, 33vh, 330px); background: var(--encre); color: var(--papier); }
+.rang2 .bloc { height: clamp(140px, 24vh, 240px); } .rang3 .bloc { height: clamp(112px, 17vh, 176px); }
+.marches .rang3 { animation-delay: .2s; } .marches .rang2 { animation-delay: .9s; } .marches .rang1 { animation-delay: 1.6s; }
+.confettis { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.confettis .forme { position: absolute; top: -8vh; font-size: 26px; animation: tomber 5s linear infinite; }
+.confettis .forme:nth-child(4n) { color: var(--papier); } .confettis .forme:nth-child(4n + 1) { color: var(--encre); } .confettis .forme:nth-child(4n + 2) { color: var(--violet); } .confettis .forme:nth-child(4n + 3) { color: var(--papier); font-size: 17px; }
+@keyframes tomber { to { transform: translateY(118vh) rotate(700deg); } }
+
+/* ── téléphone ── */
+.telephone { --teinte: var(--encre); }
+.telephone :is(.centre, .haut, .jouables, .alerte, .consigne) { width: 100%; max-width: 620px; margin-inline: auto; }
+.inscription { width: 100%; max-width: 480px; text-align: left; }
+.inscription label { font-size: 17px; font-weight: 700; }
+.inscription .poad-input { width: 100%; height: 60px; margin-top: 8px; padding: 0 20px; border: 2px solid #d9d3c3; border-radius: 18px; background: #fff; color: var(--encre); font: 700 22px/1 var(--poad-font); }
+.inscription .poad-input:focus { border-color: var(--encre); outline: none; }
+.inscription .action .poad-button { inline-size: 100%; }
+.inscription .action > * { flex: 1; }
+.avatars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.avatars .poad-button { inline-size: 100%; block-size: auto; aspect-ratio: 1; padding: 0; border: 3px solid transparent; border-radius: 50%; background: #f3eee0; font-size: 28px; line-height: 1; }
+.avatars .poad-button.is-pressed { border-color: var(--encre); background: var(--soleil); box-shadow: none; }
+.portrait { display: grid; place-items: center; width: 168px; height: 168px; border-radius: 50%; background: var(--papier); font-size: 92px; line-height: 1; animation: surgir .5s cubic-bezier(.2, 1.5, .4, 1); }
+.telephone .tuiles.jouables { flex: 1; grid-auto-rows: 1fr; }
+.telephone .jouables .tuile { padding: 0; }
+.tuile poad-button { display: contents; }
+.tuile .poad-button { block-size: 100%; inline-size: 100%; min-height: 128px; padding: 16px 12px; border: 0; border-radius: inherit; background: var(--teinte); color: var(--encre); font-size: clamp(18px, 5vw, 25px); font-weight: 700; line-height: 1.12; white-space: normal; }
+.tuile .poad-button:not([disabled]):hover { background: color-mix(in srgb, var(--teinte) 88%, white); }
+.tuile .poad-button:not([disabled]):active { transform: scale(.97); }
+.tuile .poad-button .poad-button__label { flex-direction: column; gap: 14px; overflow-wrap: anywhere; }
+.telephone .tuile .forme { font-size: 46px; }
+.telephone.juste { --fond: var(--menthe); }
+.telephone.faux { --fond: var(--corail); }
+.alerte { padding: 14px 20px; border-radius: 18px; background: var(--papier); color: var(--encre); font-size: 17px; font-weight: 600; text-align: center; }
+
+@media (max-width: 860px) {
+  .ouverture, .salle { grid-template-columns: minmax(0, 1fr); }
+  .scene.accueil { min-height: 0; padding-bottom: 48px; }
+  .attente { justify-items: center; text-align: center; }
+  .joueurs, .attente .action { justify-content: center; }
+}
+@media (max-width: 560px) {
+  .classement li { grid-template-columns: 1.3em auto 1fr auto; gap: 10px; padding-right: 18px; }
+  .classement .gain { display: none; }
+  .tuiles:not(.jouables) { grid-template-columns: 1fr; }
+  .tuiles:not(.jouables) .tuile { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .confettis { display: none; }
+}
+
+.suite-podiums { display: grid; gap: 28px; margin-top: 28px; }
+.tuile > .poad-button__label { width: 100%; }
+
+/* ── répondre : la tuile touchée s'entoure, les autres s'effacent ── */
+.tuile:has(.poad-button) { padding: 0; }
+.tuile .poad-button[disabled] { opacity: 1; cursor: default; }
+.tuile.choisie { outline: 5px solid var(--papier); outline-offset: 4px; animation: choisir .35s cubic-bezier(.2, 1.6, .4, 1); }
+.tuile.ecartee { opacity: .3; }
+@keyframes choisir { from { transform: scale(.93); } }
+.consigne-jeu { font-size: clamp(19px, 1.7vw, 26px); font-weight: 700; text-align: center; }
+.scene:not(.telephone) .tuile .poad-button { justify-content: flex-start; min-height: inherit; padding: 16px clamp(18px, 2vw, 32px); font-size: inherit; text-align: left; }
+.scene:not(.telephone) .tuile .poad-button .poad-button__label { flex-direction: row; gap: clamp(14px, 1.5vw, 24px); }

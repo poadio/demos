@@ -1,0 +1,8 @@
+/* Feuilles de @poadio/ui-core (une par composant utilisé), puis celle du quiz */
+@import '@poadio/ui-core/tokens.css';
+@import '@poadio/ui-core/base.css';
+@import '@poadio/ui-core/button.css';
+@import '@poadio/ui-core/field.css';
+@import '@poadio/ui-core/otp.css';
+@import '@poadio/ui-core/qrcode.css';
+@import './quiz.css';

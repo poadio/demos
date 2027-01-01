@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        demo: [bdtheque, prets, horaires-train]
+        demo: [bdtheque, prets, horaires-train, quiz]
     env:
       POAD_DEMOS_INDEX_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/index.json
       POAD_DEMOS_ARCHIVE_URL: https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}
@@ -42,6 +42,9 @@ jobs:
         run: cd "$RUNNER_TEMP/essai" && poad start < /dev/null
       - name: poad test
         run: cd "$RUNNER_TEMP/essai" && poad test
+      - name: Une partie entière sur le vrai salon
+        if: matrix.demo == 'quiz'
+        run: cd "$RUNNER_TEMP/essai" && node scripts/partie.mjs
       - name: Ligne du clonage dans le puits
         run: cd "$RUNNER_TEMP/essai" && poad logs cli since=30m event=demo_cloned | grep 'demos/'
       - name: Journaux en cas d'échec
@@ -56,10 +59,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        demo: [horaires-train, quiz]
         app: [angular, next, nuxt, vanilla]
     defaults:
       run:
-        working-directory: horaires-train/apps/${{ matrix.app }}
+        working-directory: ${{ matrix.demo }}/apps/${{ matrix.app }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,9 +71,12 @@ jobs:
           node-version: '22'
       - run: npm install -g bun@1.4.4
       - run: bun install --frozen-lockfile
-        working-directory: horaires-train
+        working-directory: ${{ matrix.demo }}
       - name: Le même fichier de stores dans les quatre applications
         run: for f in ../next/src ../nuxt/app ../angular/src/app; do cmp ../vanilla/src/core/stores.ts $f/core/stores.ts || exit 1; done
+      - name: Le même dessin dans les quatre applications
+        if: matrix.demo == 'quiz'
+        run: node ../../scripts/copier.mjs --verifier
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build

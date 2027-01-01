@@ -36,6 +36,18 @@
       "min_engine": "0.94.0",
       "tags": ["streams", "realtime", "maps", "rls", "auth", "angular", "next", "nuxt", "vanilla"],
       "license": "MIT (données SNCF : ODbL)"
+    },
+    {
+      "id": "quiz",
+      "path": "quiz",
+      "title": { "fr": "Quiz en direct", "en": "Live quiz" },
+      "description": {
+        "fr": "Un grand écran anime, les téléphones répondent, le podium tombe en direct. Un salon temps réel tient la partie (chronomètre, points, bonnes réponses gardées côté serveur). Un seul backend et quatre applications identiques : Angular, Next.js, Nuxt et sans framework.",
+        "en": "A big screen hosts, phones answer, the podium drops live. A realtime room runs the game (timer, scores, right answers kept on the server). One backend and four identical applications: Angular, Next.js, Nuxt and no framework."
+      },
+      "min_engine": "0.94.0",
+      "tags": ["rooms", "realtime", "rls", "angular", "next", "nuxt", "vanilla"],
+      "license": "MIT"
     }
   ]
 }

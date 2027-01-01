@@ -1,0 +1,5 @@
+# Le salon d'une partie : un petit serveur par code, ouvert à la première arrivée (le jeu est dans index.ts)
+create = "anon"       # animer une partie ne demande pas de compte
+join = "anon"         # jouer non plus
+max_players = 101     # un écran d'animation et cent joueurs
+empty_timeout = 60    # secondes sans personne avant l'arrêt : de quoi recharger une page
